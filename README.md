@@ -79,6 +79,7 @@ behaviour, and the main screen states.
 - **Rules live on the server** (`ClaimStatus`). The UI offers only what the API returns.
 - **Command endpoint** (`POST /claims/{id}/status`), not a whole-object `PUT`.
 - **Explicit history table**, not Envers: each row says who, when, from, to and why.
+  See [ADR 0002](docs/adr/0002-audit-history-table.md).
 - **PostgreSQL**, because pending notifications must survive a restart and tests run against
   the same database as the application.
 - **React with TypeScript and Vite**, a common choice for a two-screen single-page app.

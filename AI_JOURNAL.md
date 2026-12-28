@@ -119,3 +119,11 @@ My background: good with Spring Boot, basic with React. I am using AI for the Re
 **Asked:** Make the screens more colourful and cleaner, with a screenshot of the current one.
 
 **AI output:** Header bar, card layout, a colour per claim status (always with the text label), notification and history styling, on both screens. CSS only, no UI library.
+
+## 2026-12-28: Envers reconsidered
+
+**I asked:** Should we think about Spring Data Envers again?
+
+**AI response:** Keep the history table. It corrected one of its earlier reasons: Envers misses bulk updates, but our status change saves through the entity, so Envers would capture it.
+
+**Outcome:** Recorded in ADR 0002, with Envers as a later step once claim details can be edited.
