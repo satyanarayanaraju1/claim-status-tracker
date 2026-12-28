@@ -21,6 +21,7 @@ cd frontend && npm ci && npm run dev       # UI on http://localhost:5173
 | What | Where |
 |---|---|
 | Adjuster screen | http://localhost:5173 |
+| API documentation | http://localhost:8081/swagger-ui.html |
 | Customer tracker | "Open customer view" on a claim |
 | Database | `localhost:5433`, database `claims`, user `admin`, password `postgres` |
 

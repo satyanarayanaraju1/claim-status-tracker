@@ -93,3 +93,9 @@ My background: good with Spring Boot, basic with React. I am using AI for the Re
 **AI output:** `README.md` with run and test steps, design decisions, known gaps and next steps.
 
 **My review:** pending.
+
+## 2026-12-28: API documentation page
+
+**Asked:** Where can the API documentation be seen in a browser?
+
+**AI output:** Swagger UI at `/swagger-ui.html`, serving the hand-written `docs/openapi.yaml` rather than a spec generated from code, so there is one contract.
