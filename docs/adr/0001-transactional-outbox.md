@@ -23,3 +23,16 @@ sender delivers pending rows, using the row id as the idempotency key.
 - One application instance and one sender are assumed. With more, rows need claiming
   (for example `SELECT ... FOR UPDATE SKIP LOCKED`).
 - In production: keep the outbox, publish from it to Kafka or SQS.
+
+## Assumption to verify: vendor idempotency
+The vendor is a third party. Duplicate protection rests on the behaviour described in the
+brief (Appendix B): the same `Idempotency-Key` within 24 hours does not send again. We have
+no test account, so this is unverified, and our stub only imitates it.
+
+Verify with the real vendor before go-live, including timeouts and concurrent requests.
+
+If the vendor cannot do this, a timeout or a crash after sending leaves the outcome unknown,
+and we must choose:
+- look the message up by our reference before retrying, if the vendor offers that;
+- retry anyway and accept occasional duplicates (never lose a message);
+- do not retry unknown outcomes, and show them to the adjuster (never duplicate).

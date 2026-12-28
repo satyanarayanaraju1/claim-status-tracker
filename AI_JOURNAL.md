@@ -37,3 +37,9 @@ My background: good with Spring Boot, basic with React. I am using AI for the Re
 **Choices the AI added that we had not discussed:** a 23 hour retry limit, ordering per claim and channel, a seeded acknowledgement for CLM-1001, and an ETag over the whole claim body so that notification changes are picked up.
 
 **My review:** pending.
+
+## 2026-12-28: Challenge on vendor idempotency
+
+**I challenged:** The vendor is a third party. Are we sure it keeps track of the keys?
+
+**AI response:** It is only stated in the brief and cannot be verified without a test account. The AI had presented duplicate protection with more certainty than that. ADR 0001 now records it as an assumption, with fallbacks.
