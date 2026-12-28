@@ -43,3 +43,9 @@ My background: good with Spring Boot, basic with React. I am using AI for the Re
 **I challenged:** The vendor is a third party. Are we sure it keeps track of the keys?
 
 **AI response:** It is only stated in the brief and cannot be verified without a test account. The AI had presented duplicate protection with more certainty than that. ADR 0001 now records it as an assumption, with fallbacks.
+
+## 2026-12-28: In-memory database
+
+**I decided:** Use in-memory H2 to keep the demo simple, and state PostgreSQL for production. This replaces the file mode the AI had recommended.
+
+**Trade-off the AI raised:** a restart loses pending notifications. Accepted for a demo, and recorded as a known gap.

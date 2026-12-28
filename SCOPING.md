@@ -26,4 +26,4 @@
 - A customer view up to 60 seconds old is acceptable.
 
 ## Stack
-Java 21, Spring Boot, H2 (file mode) with Flyway SQL scripts, React with TypeScript.
+Java 21, Spring Boot, H2 (in-memory, demo only; PostgreSQL in production) with Flyway SQL scripts, React with TypeScript.
