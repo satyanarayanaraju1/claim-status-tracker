@@ -41,3 +41,7 @@ My background: good with Spring Boot, basic with React.
 **AI output:** run and test steps, design decisions and known gaps.
 
 **My review:** pending.
+
+## 2026-12-28: A broken push, caught by a clean clone
+
+**What the AI got wrong:** a `data/` line in the root `.gitignore`, left from the H2 plan, excluded the `data` package. Local builds passed, so the AI committed and pushed a backend that did not compile from a clone. Building a fresh clone showed it, and the ignore rule was removed.
