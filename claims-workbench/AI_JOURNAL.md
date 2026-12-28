@@ -23,3 +23,11 @@ My background: good with Spring Boot, basic with React.
 **Choices to review:** caseload ordered by next action date; outstanding excludes closed claims; settling marks the reserve as paid; file type decided from the content; message ids supplied by the client so that a repeated request sends nothing twice.
 
 **Checked by running it:** the caseload, exposure, upload, oversize upload (413), a repairer message and an invalid status.
+
+## 2026-12-28: Frontend
+
+**AI output:** one workbench screen: liability tiles, caseload with filters, and claim view with status, reserve, documents, repairer messages and timeline. Four component tests.
+
+**Choices to review:** forms remember the claim version they started from; a message keeps its id until the send succeeds.
+
+**Checked by the AI in a browser:** changed a reserve and sent a repairer message on WB-2001. A flaw was found first and fixed: all claims were loaded before the acting adjuster was known.
