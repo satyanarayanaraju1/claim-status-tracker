@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      # Local demo credentials only.
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: workbench
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - workbench-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d workbench"]
+      interval: 2s
+      retries: 30
+volumes:
+  workbench-data:

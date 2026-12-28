@@ -15,3 +15,11 @@ My background: good with Spring Boot, basic with React.
 ## 2026-12-28: Scoping
 
 **AI output:** `SCOPING.md`: priorities, cuts and assumptions.
+
+## 2026-12-28: Backend
+
+**AI output:** caseload, claim detail, status and reserve changes, exposure, document upload and download, repairer messages with an outbox and retry, and integration tests against PostgreSQL.
+
+**Choices to review:** caseload ordered by next action date; outstanding excludes closed claims; settling marks the reserve as paid; file type decided from the content; message ids supplied by the client so that a repeated request sends nothing twice.
+
+**Checked by running it:** the caseload, exposure, upload, oversize upload (413), a repairer message and an invalid status.

@@ -1,0 +1,7 @@
+repairer:
+  dispatcher:
+    enabled: false
+  stub:
+    failure-rate: 0
+documents:
+  directory: build/test-uploads
