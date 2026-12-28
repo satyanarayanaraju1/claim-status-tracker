@@ -1,0 +1,29 @@
+# AI Working Journal
+
+Tool: Claude Code (Claude Sonnet 5.6).
+
+My background: good with Spring Boot, basic with React. I am using AI for the React work.
+
+## 2026-12-28: Analysis and design, before any code
+
+**Asked:** Read the assessment documents, say what has to be built and what to do first.
+
+**AI output:** Found two different briefs (Claims Workbench and Claim Status Tracker). Proposed working to the Claim Status Tracker, a time plan and a list of failure cases. Noted that Appendix C of that brief includes the points the reviewers expect candidates to identify.
+
+**My initial ideas and where they ended up:**
+
+| My proposal | AI challenge | Outcome |
+|---|---|---|
+| Transactional outbox with retry | Agreed; added idempotency key, backoff, rate limit, ordering | Kept |
+| Version check on status change | The client must send the version it saw | Kept |
+| User, role and user-role tables with a role dropdown | Authentication is out of scope; a role chosen in the UI secures nothing | Dropped. Seeded adjusters and an "acting as" selector |
+| Track claim ownership through `updated_by` | Only shows the last person | Append-only status history |
+| Keep status order in the database or backend | It is a graph, not an order | Transition map in Java |
+| Message recipient and template in database, backend or UI | The UI must not control them | Backend only |
+| UI refresh every 5 seconds | This is the flaw in the Appendix C proposal, and it does not prevent overwrites | Refresh on focus and after save; slower polling |
+| Spring Data Envers for audit | Stores snapshots, misses bulk and native updates, needs extra work for who and why | Explicit history table |
+| SLF4J logging | Add correlation ID, keep personal data out | Kept |
+| Event-based notification instead of REST | The vendor contract is REST | Outbox inside the app, REST to the vendor |
+| Plug-and-play notification module, like a commons library | One consumer and a 5 hour cap | Package with clear interfaces, extractable later |
+
+**Where I challenged the AI:** It suggested PostgreSQL in Docker. I proposed H2 with SQL scripts. Accepted: no setup for reviewers. Follow-on points: file mode so pending notifications survive a restart, and Flyway so seed data is applied once. Cost: the design assumes a single application instance.
