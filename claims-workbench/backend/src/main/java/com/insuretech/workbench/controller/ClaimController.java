@@ -97,8 +97,9 @@ class ClaimController {
     }
 
     @PostMapping("/claims/{claimId}/messages/{messageId}/retry")
-    ClaimDetailResponse retry(@PathVariable String claimId, @PathVariable UUID messageId) {
-        service.retryMessage(claimId, messageId);
+    ClaimDetailResponse retry(@PathVariable String claimId, @PathVariable UUID messageId,
+                              @RequestHeader(ADJUSTER) String actor) {
+        service.retryMessage(claimId, messageId, actor);
         return queries.detail(claimId);
     }
 }

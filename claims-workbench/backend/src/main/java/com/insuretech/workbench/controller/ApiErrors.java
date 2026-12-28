@@ -2,6 +2,7 @@ package com.insuretech.workbench.controller;
 
 import com.insuretech.workbench.exceptions.*;
 import org.springframework.dao.ConcurrencyFailureException;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -23,6 +24,12 @@ class ApiErrors extends ResponseEntityExceptionHandler {
     @ExceptionHandler(RuleViolationException.class)
     ProblemDetail rule(RuleViolationException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.UNPROCESSABLE_CONTENT, e.getMessage());
+    }
+
+    /** Two identical requests at once: one inserts, the other is told to reload. */
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    ProblemDetail duplicate() {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, "That was already saved. Reload the claim.");
     }
 
     @ExceptionHandler({StaleVersionException.class, ConcurrencyFailureException.class})

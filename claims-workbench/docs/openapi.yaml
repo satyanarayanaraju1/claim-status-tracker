@@ -108,6 +108,7 @@ paths:
       summary: Queue a failed message again
       parameters:
         - { $ref: '#/components/parameters/ClaimId' }
+        - { $ref: '#/components/parameters/Adjuster' }
         - { name: messageId, in: path, required: true, schema: { type: string, format: uuid } }
       responses: { '200': { description: Claim detail }, '422': { description: Message has not failed } }
   /api/exposure:

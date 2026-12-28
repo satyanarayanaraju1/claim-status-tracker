@@ -31,3 +31,13 @@ My background: good with Spring Boot, basic with React.
 **Choices to review:** forms remember the claim version they started from; a message keeps its id until the send succeeds.
 
 **Checked by the AI in a browser:** changed a reserve and sent a repairer message on WB-2001. A flaw was found first and fixed: all claims were loaded before the acting adjuster was known.
+
+## 2026-12-28: The AI's review of its own code
+
+**Found and fixed:** retrying a failed message did not require an adjuster and left no timeline entry; two identical message requests arriving together would have returned a 500. Added a test for simultaneous reserve changes.
+
+## 2026-12-28: README
+
+**AI output:** run and test steps, design decisions and known gaps.
+
+**My review:** pending.

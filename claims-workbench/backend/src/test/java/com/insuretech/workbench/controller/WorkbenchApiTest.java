@@ -113,4 +113,26 @@ class WorkbenchApiTest {
         json("POST", "/api/claims/WB-2003/messages",
                 "{\"id\":\"22222222-2222-2222-2222-222222222222\",\"body\":\"Hi\"}").andExpect(status().is(422));
     }
+
+    @Test
+    void letsOnlyOneOfTwoSimultaneousReserveChangesWin() throws Exception {
+        var start = new java.util.concurrent.CountDownLatch(1);
+        try (var pool = java.util.concurrent.Executors.newFixedThreadPool(2)) {
+            var results = java.util.stream.Stream.of(9000, 9500).map(amount -> pool.submit(() -> {
+                start.await();
+                return json("PUT", "/api/claims/WB-2001/reserve",
+                        "{\"amount\":" + amount + ",\"expectedVersion\":0,\"reason\":\"r\"}")
+                        .andReturn().getResponse().getStatus();
+            })).toList();
+            start.countDown();
+            assertThat(java.util.List.of(results.get(0).get(), results.get(1).get()))
+                    .containsExactlyInAnyOrder(200, 409);
+        }
+    }
+
+    @Test
+    void refusesToRetryAMessageWithoutAnAdjuster() throws Exception {
+        mvc.perform(post("/api/claims/WB-2001/messages/{id}/retry", java.util.UUID.randomUUID()))
+                .andExpect(status().isBadRequest());
+    }
 }

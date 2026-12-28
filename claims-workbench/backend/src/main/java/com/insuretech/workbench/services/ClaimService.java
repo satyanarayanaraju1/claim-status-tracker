@@ -80,7 +80,8 @@ public class ClaimService {
         record(claimId, "MESSAGE_QUEUED", "Message to repairer", actor);
     }
 
-    public void retryMessage(String claimId, UUID messageId) {
+    public void retryMessage(String claimId, UUID messageId, String actor) {
+        requireAdjuster(actor);
         RepairerMessage message = messages.findById(messageId)
                 .filter(m -> m.getClaimId().equals(claimId))
                 .orElseThrow(() -> new NotFoundException("Message"));
@@ -88,6 +89,7 @@ public class ClaimService {
             throw new RuleViolationException("Only a failed message can be retried");
         }
         message.queue();
+        record(claimId, "MESSAGE_QUEUED", "Failed message to repairer queued again", actor);
     }
 
     public void requireAdjuster(String actor) {
