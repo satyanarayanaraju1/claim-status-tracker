@@ -99,3 +99,11 @@ My background: good with Spring Boot, basic with React. I am using AI for the Re
 **Asked:** Where can the API documentation be seen in a browser?
 
 **AI output:** Swagger UI at `/swagger-ui.html`, serving the hand-written `docs/openapi.yaml` rather than a spec generated from code, so there is one contract.
+
+## 2026-12-28: Package layout
+
+**I decided:** Organise the backend by layer: controller, services, handlers, data, experience, enums, configurations, utils, repository.
+
+**Trade-off the AI raised:** the earlier `notification` package was a self-contained module that could be extracted for reuse. Its parts are now spread across layers, so extracting it would take more work. The sender still depends only on the `MessageVendor` interface.
+
+**AI additions:** an `exceptions` package.

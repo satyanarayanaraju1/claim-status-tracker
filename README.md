@@ -67,6 +67,21 @@ behaviour, and the main screen states.
   notification is pending. `ETag` makes unchanged responses cheap to transfer. Server-sent
   events would be the next step if customers needed live updates.
 
+## Backend layout
+
+| Package (under `com.insuretech.claims`) | Holds |
+|---|---|
+| `controller` | API endpoints, error responses, the vendor stub |
+| `services` | Status change and read logic |
+| `handlers` | Notification queueing, sending and the vendor client |
+| `repository` | Database access |
+| `data` | Entities |
+| `experience` | Request and response classes |
+| `enums` | Claim status and its rules, notification state and channel |
+| `exceptions` | Application exceptions |
+| `configurations` | Web filters |
+| `utils` | Customer wording |
+
 ## Contract and data
 
 - [API contract](docs/openapi.yaml), including who owns it and how it may change
