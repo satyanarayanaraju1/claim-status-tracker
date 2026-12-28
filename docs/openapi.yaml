@@ -1,0 +1,203 @@
+openapi: 3.0.3
+info:
+  title: Claim Status Tracker API
+  version: 1.0.0
+  description: |
+    Ownership: the squad that owns the backend owns this contract. A change to it is
+    reviewed by whoever maintains the frontend, in the same pull request.
+
+    Evolution: changes within /api are additive (new optional fields, new endpoints).
+    Clients ignore unknown fields and must display an unknown status without failing.
+    Removing or renaming a field, or changing its meaning, needs a new versioned path.
+paths:
+  /api/adjusters:
+    get:
+      summary: Seeded adjusters for the "acting as" selector
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/Adjuster' } }
+  /api/claims:
+    get:
+      summary: Find claims
+      parameters:
+        - { name: q, in: query, description: Claim ID or customer name, schema: { type: string } }
+        - { name: status, in: query, schema: { $ref: '#/components/schemas/Status' } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/ClaimSummary' } }
+  /api/claims/{claimId}:
+    get:
+      summary: Claim with history, notifications and allowed next statuses
+      description: Supports If-None-Match. The ETag covers the whole body, including notification state.
+      parameters:
+        - { $ref: '#/components/parameters/ClaimId' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ClaimDetail' }
+        '304': { description: Not modified }
+        '404': { $ref: '#/components/responses/Problem' }
+  /api/claims/{claimId}/status:
+    post:
+      summary: Move a claim to another status
+      parameters:
+        - { $ref: '#/components/parameters/ClaimId' }
+        - { name: X-Adjuster-Id, in: header, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/StatusChange' }
+      responses:
+        '200':
+          description: Changed. Notifications are queued, not yet sent.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ClaimDetail' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409':
+          description: expectedVersion is stale. The body includes the current claim.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/ConflictProblem' }
+        '422':
+          description: Transition not allowed, or a required note is missing.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+  /api/track/{token}:
+    get:
+      summary: Customer view. No internal IDs of staff, contact details or delivery state.
+      description: Supports If-None-Match.
+      parameters:
+        - { name: token, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Tracking' }
+        '304': { description: Not modified }
+        '404': { $ref: '#/components/responses/Problem' }
+components:
+  parameters:
+    ClaimId: { name: claimId, in: path, required: true, schema: { type: string, example: CLM-1001 } }
+  responses:
+    Problem:
+      description: Error (RFC 9457)
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+  schemas:
+    Status:
+      type: string
+      enum: [LODGED, UNDER_ASSESSMENT, AWAITING_DOCUMENTS, APPROVED, REPAIR_IN_PROGRESS, SETTLED, REJECTED]
+    Adjuster:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: string }
+        name: { type: string }
+    ClaimSummary:
+      type: object
+      required: [id, customerName, status, updatedAt]
+      properties:
+        id: { type: string }
+        customerName: { type: string }
+        status: { $ref: '#/components/schemas/Status' }
+        updatedAt: { type: string, format: date-time }
+    ClaimDetail:
+      allOf:
+        - { $ref: '#/components/schemas/ClaimSummary' }
+        - type: object
+          required: [version, trackingToken, allowedTransitions, history, notifications]
+          properties:
+            version: { type: integer }
+            trackingToken: { type: string, format: uuid }
+            allowedTransitions:
+              type: array
+              items:
+                type: object
+                required: [toStatus, noteRequired, notifiesCustomer]
+                properties:
+                  toStatus: { $ref: '#/components/schemas/Status' }
+                  noteRequired: { type: boolean }
+                  notifiesCustomer: { type: boolean }
+            history:
+              type: array
+              items: { $ref: '#/components/schemas/HistoryEntry' }
+            notifications:
+              type: array
+              items: { $ref: '#/components/schemas/Notification' }
+    HistoryEntry:
+      type: object
+      required: [toStatus, changedBy, changedAt]
+      properties:
+        fromStatus: { $ref: '#/components/schemas/Status' }
+        toStatus: { $ref: '#/components/schemas/Status' }
+        note: { type: string }
+        changedBy: { type: string }
+        changedAt: { type: string, format: date-time }
+    Notification:
+      type: object
+      required: [id, status, state, attempts, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        status: { $ref: '#/components/schemas/Status' }
+        channel: { type: string, enum: [EMAIL, SMS], description: Absent when there is no way to contact the customer }
+        state: { type: string, enum: [PENDING, SENT, FAILED, UNDELIVERABLE] }
+        attempts: { type: integer }
+        lastError: { type: string }
+        createdAt: { type: string, format: date-time }
+        sentAt: { type: string, format: date-time }
+    StatusChange:
+      type: object
+      required: [toStatus, expectedVersion]
+      properties:
+        toStatus: { $ref: '#/components/schemas/Status' }
+        expectedVersion: { type: integer }
+        note:
+          type: string
+          maxLength: 500
+          description: Required for REJECTED and AWAITING_DOCUMENTS, where the customer sees it. Internal otherwise.
+    Tracking:
+      type: object
+      required: [claimId, status, headline, nextStep, updatedAt, timeline]
+      properties:
+        claimId: { type: string }
+        status: { $ref: '#/components/schemas/Status' }
+        headline: { type: string }
+        nextStep: { type: string }
+        customerNote: { type: string }
+        updatedAt: { type: string, format: date-time }
+        timeline:
+          type: array
+          items:
+            type: object
+            required: [status, label, at]
+            properties:
+              status: { $ref: '#/components/schemas/Status' }
+              label: { type: string }
+              at: { type: string, format: date-time }
+    Problem:
+      type: object
+      properties:
+        type: { type: string }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+    ConflictProblem:
+      allOf:
+        - { $ref: '#/components/schemas/Problem' }
+        - type: object
+          properties:
+            current: { $ref: '#/components/schemas/ClaimDetail' }

@@ -27,3 +27,13 @@ My background: good with Spring Boot, basic with React. I am using AI for the Re
 | Plug-and-play notification module, like a commons library | One consumer and a 5 hour cap | Package with clear interfaces, extractable later |
 
 **Where I challenged the AI:** It suggested PostgreSQL in Docker. I proposed H2 with SQL scripts. Accepted: no setup for reviewers. Follow-on points: file mode so pending notifications survive a restart, and Flyway so seed data is applied once. Cost: the design assumes a single application instance.
+
+## 2026-12-28: Contract, data model and ADR
+
+**Asked:** Draft the API contract, data model and first ADR from the agreed design.
+
+**AI output:** `docs/openapi.yaml`, `docs/DATA_MODEL.md`, `docs/adr/0001-transactional-outbox.md`.
+
+**Choices the AI added that we had not discussed:** a 23 hour retry limit, ordering per claim and channel, a seeded acknowledgement for CLM-1001, and an ETag over the whole claim body so that notification changes are picked up.
+
+**My review:** pending.
