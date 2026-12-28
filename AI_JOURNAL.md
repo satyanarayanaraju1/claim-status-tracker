@@ -73,3 +73,15 @@ My background: good with Spring Boot, basic with React. I am using AI for the Re
 **Changed from the earlier sketch:** the sketch had the stub implement the vendor interface in code. It became an HTTP endpoint so that timeouts and status codes are real.
 
 **Checked by running it:** one seeded email failed on its first attempt and was sent on the second. The stub held two messages for two notifications.
+
+## 2026-12-28: Frontend
+
+**Asked:** Build the UI. My React experience is basic, so the AI wrote this code.
+
+**AI output:** React, TypeScript and Vite with no router or state library. Adjuster screen, customer tracker, five component tests.
+
+**Design point added by the AI:** the form remembers the version that was on screen when a status was chosen, so a background refresh cannot silently turn a stale decision into a valid one.
+
+**Checked in a browser by the AI:** a second adjuster changed CLM-1002 before the first saved; the save was refused and the new state shown. The customer page rendered. A layout fault with the Save button was fixed.
+
+**My review:** pending.

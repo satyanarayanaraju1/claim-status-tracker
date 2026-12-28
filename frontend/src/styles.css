@@ -1,0 +1,20 @@
+body { font-family: system-ui, sans-serif; color: #1a1a1a; background: #fff; margin: 0; line-height: 1.5; }
+main { max-width: 60rem; margin: 0 auto; padding: 1rem; }
+label { display: block; margin-top: 0.75rem; font-weight: 600; }
+input, select, textarea, button { font: inherit; padding: 0.4rem; }
+textarea { width: 100%; max-width: 30rem; min-height: 4rem; box-sizing: border-box; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 3px solid #0b5cad; outline-offset: 2px; }
+.columns { display: flex; gap: 2rem; flex-wrap: wrap; align-items: flex-start; }
+.columns nav { flex: 0 1 16rem; }
+.columns section { flex: 1 1 24rem; }
+.claims { list-style: none; padding: 0; }
+.claims button { width: 100%; text-align: left; margin-bottom: 0.4rem; }
+.claims button[aria-current='true'] { border: 2px solid #0b5cad; background: #e8f1fb; }
+.error { color: #a40000; }
+.ok { color: #1b5e20; }
+.note { border-left: 4px solid #0b5cad; padding-left: 0.75rem; }
+[aria-current='step'] { font-weight: 700; }
+form button { display: block; margin-top: 0.5rem; }
+textarea { display: block; }
