@@ -55,7 +55,37 @@ public class Notification {
         }
     }
 
+    void sent(String messageId, Instant at) {
+        attempts++;
+        state = State.SENT;
+        vendorMessageId = messageId;
+        sentAt = at;
+        nextAttemptAt = null;
+        lastError = null;
+    }
+
+    void retry(Instant at, String reason) {
+        attempts++;
+        postponed(at, reason);
+    }
+
+    /** Waits without counting an attempt, for when the vendor did not take the request. */
+    void postponed(Instant at, String reason) {
+        nextAttemptAt = at;
+        lastError = reason;
+    }
+
+    void failed(String reason) {
+        state = State.FAILED;
+        nextAttemptAt = null;
+        lastError = reason;
+    }
+
     public UUID getId() { return id; }
+    public String getRecipient() { return recipient; }
+    public String getTemplate() { return template; }
+    public String getPayload() { return payload; }
+    public String getCorrelationId() { return correlationId; }
     public String getStatus() { return status; }
     public Channel getChannel() { return channel; }
     public State getState() { return state; }

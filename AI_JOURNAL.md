@@ -63,3 +63,13 @@ My background: good with Spring Boot, basic with React. I am using AI for the Re
 **I decided:** Use PostgreSQL in Docker instead of in-memory H2. I am more comfortable with it and can inspect the data in DataGrip. This also removes the loss of pending notifications on restart.
 
 **Adjustments:** Database on port 5433 and application on 8081, because 5432 and 8080 were already in use on my machine. Tests run against a real PostgreSQL through Testcontainers. Cost: reviewers need Docker.
+
+## 2026-12-28: Sender and vendor stub
+
+**Asked:** Build the sender and the vendor stub.
+
+**AI output:** Outbox sender with retry, backoff, `Retry-After`, throttle, 23 hour limit and per claim and channel ordering. The stub is an HTTP `POST /stub/messages` endpoint that stores its idempotency keys in PostgreSQL. Tests use a scripted vendor for 503, 429 and timeouts.
+
+**Changed from the earlier sketch:** the sketch had the stub implement the vendor interface in code. It became an HTTP endpoint so that timeouts and status codes are real.
+
+**Checked by running it:** one seeded email failed on its first attempt and was sent on the second. The stub held two messages for two notifications.
