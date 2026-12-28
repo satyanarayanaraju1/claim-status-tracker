@@ -1,0 +1,39 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: claims
+  datasource:
+    url: jdbc:postgresql://localhost:5433/claims
+    username: admin
+    password: postgres
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  mvc:
+    problemdetails:
+      enabled: true
+
+logging:
+  pattern:
+    level: "%5p [%X{correlationId:-}]"
+
+# Point these at the real vendor to replace the stub.
+vendor:
+  base-url: http://localhost:${server.port}/stub
+  read-timeout: 5s
+  stub:
+    failure-rate: 0.2
+    min-latency-ms: 200
+    max-latency-ms: 3000
+
+notification:
+  dispatcher:
+    enabled: true
+
+# API docs page: /swagger-ui.html
+springdoc:
+  swagger-ui:
+    url: /openapi.yaml

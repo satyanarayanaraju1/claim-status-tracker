@@ -1,0 +1,6 @@
+# Tests drive the sender themselves.
+notification:
+  dispatcher:
+    enabled: false
+vendor:
+  read-timeout: 500ms
