@@ -49,3 +49,11 @@ My background: good with Spring Boot, basic with React. I am using AI for the Re
 **I decided:** Use in-memory H2 to keep the demo simple, and state PostgreSQL for production. This replaces the file mode the AI had recommended.
 
 **Trade-off the AI raised:** a restart loses pending notifications. Accepted for a demo, and recorded as a known gap.
+
+## 2026-12-28: Backend, status change
+
+**Asked:** Start the backend.
+
+**AI output:** Spring Boot 4.2.1 project, Flyway schema and seed, transition rules, status endpoint with version check and audit history, outbox rows written in the same transaction, read endpoints, tests. The sender and vendor stub are not built yet.
+
+**I overrode:** The AI generated a Maven project. I told it to use the Gradle already installed. The system Gradle turned out to be 4.4.1, too old for Java 21, so the wrapper is pinned to 9.5.1 from the local cache.
