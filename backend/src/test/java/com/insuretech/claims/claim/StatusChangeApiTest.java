@@ -19,6 +19,7 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
 
 @SpringBootTest
+@org.springframework.context.annotation.Import(com.insuretech.claims.PostgresTest.class)
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
 class StatusChangeApiTest {
     @Autowired
@@ -103,5 +104,13 @@ class StatusChangeApiTest {
                 .andReturn().getResponse().getContentAsString();
 
         assertThat(body).contains("Your claim is approved").doesNotContain("internal remark", "adj-1", "marcus");
+    }
+
+    @Test
+    void findsClaimsWithAndWithoutFilters() throws Exception {
+        mvc.perform(get("/api/claims")).andExpect(jsonPath("$.length()").value(3));
+        mvc.perform(get("/api/claims").param("q", "priya")).andExpect(jsonPath("$[0].id").value("CLM-1001"));
+        mvc.perform(get("/api/claims").param("status", "UNDER_ASSESSMENT"))
+                .andExpect(jsonPath("$[0].id").value("CLM-1002"));
     }
 }

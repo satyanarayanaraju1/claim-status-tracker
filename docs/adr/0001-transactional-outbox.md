@@ -18,9 +18,7 @@ sender delivers pending rows, using the row id as the idempotency key.
   to be atomic with the database write.
 
 ## Consequences
-- The demo database is in-memory, so a restart loses pending notifications. The no-loss
-  guarantee holds only while the application runs. Production needs a durable database
-  (PostgreSQL).
+- Pending notifications are stored in PostgreSQL, so they survive an application restart.
 - Delivery is at-least-once; duplicates are prevented by the vendor's idempotency key.
 - Messages are delayed by up to the polling interval, more during retries.
 - One application instance and one sender are assumed. With more, rows need claiming

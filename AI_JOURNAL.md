@@ -57,3 +57,9 @@ My background: good with Spring Boot, basic with React. I am using AI for the Re
 **AI output:** Spring Boot 4.2.1 project, Flyway schema and seed, transition rules, status endpoint with version check and audit history, outbox rows written in the same transaction, read endpoints, tests. The sender and vendor stub are not built yet.
 
 **I overrode:** The AI generated a Maven project. I told it to use the Gradle already installed. The system Gradle turned out to be 4.4.1, too old for Java 21, so the wrapper is pinned to 9.5.1 from the local cache.
+
+## 2026-12-28: Back to PostgreSQL
+
+**I decided:** Use PostgreSQL in Docker instead of in-memory H2. I am more comfortable with it and can inspect the data in DataGrip. This also removes the loss of pending notifications on restart.
+
+**Adjustments:** Database on port 5433 and application on 8081, because 5432 and 8080 were already in use on my machine. Tests run against a real PostgreSQL through Testcontainers. Cost: reviewers need Docker.

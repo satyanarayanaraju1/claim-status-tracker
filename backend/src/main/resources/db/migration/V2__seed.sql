@@ -15,7 +15,7 @@ insert into status_history (claim_id, from_status, to_status, note, changed_by, 
 
 insert into notification (id, claim_id, history_id, status, channel, recipient, template, payload,
                           state, attempts, next_attempt_at, created_at)
-select random_uuid(), c.claim_id, h.id, 'LODGED', c.channel, c.recipient, 'claim-status-lodged',
+select gen_random_uuid(), c.claim_id, h.id, 'LODGED', c.channel, c.recipient, 'claim-status-lodged',
        '{"claimId":"CLM-1001","status":"LODGED"}', 'PENDING', 0, current_timestamp, current_timestamp
 from status_history h
 join (values ('CLM-1001', 'EMAIL', 'priya@example.com'),
@@ -24,7 +24,7 @@ join (values ('CLM-1001', 'EMAIL', 'priya@example.com'),
 
 insert into notification (id, claim_id, history_id, status, template, payload, state, attempts,
                           last_error, created_at)
-select random_uuid(), claim_id, id, 'AWAITING_DOCUMENTS', 'claim-status-awaiting_documents',
+select gen_random_uuid(), claim_id, id, 'AWAITING_DOCUMENTS', 'claim-status-awaiting_documents',
        '{"claimId":"CLM-1003","status":"AWAITING_DOCUMENTS","note":"Photos of the damage"}',
        'UNDELIVERABLE', 0, 'No valid contact details', current_timestamp
 from status_history where claim_id = 'CLM-1003';
