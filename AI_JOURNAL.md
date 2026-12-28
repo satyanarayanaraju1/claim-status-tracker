@@ -85,3 +85,11 @@ My background: good with Spring Boot, basic with React. I am using AI for the Re
 **Checked in a browser by the AI:** a second adjuster changed CLM-1002 before the first saved; the save was refused and the new state shown. The customer page rendered. A layout fault with the Save button was fixed.
 
 **My review:** pending.
+
+## 2026-12-28: README
+
+**Asked:** Write the README.
+
+**AI output:** `README.md` with run and test steps, design decisions, known gaps and next steps.
+
+**My review:** pending.
