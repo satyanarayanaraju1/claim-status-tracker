@@ -36,7 +36,7 @@ My background: good with Spring Boot, basic with React. I am using AI for the Re
 
 **Choices the AI added that we had not discussed:** a 23 hour retry limit, ordering per claim and channel, a seeded acknowledgement for CLM-1001, and an ETag over the whole claim body so that notification changes are picked up.
 
-**My review:** pending.
+**My review (2026-12-28):** "Everything is looking good for me." I accepted this without changes.
 
 ## 2026-12-28: Challenge on vendor idempotency
 
@@ -84,7 +84,7 @@ My background: good with Spring Boot, basic with React. I am using AI for the Re
 
 **Checked in a browser by the AI:** a second adjuster changed CLM-1002 before the first saved; the save was refused and the new state shown. The customer page rendered. A layout fault with the Save button was fixed.
 
-**My review:** pending.
+**My review (2026-12-28):** "Everything is looking good for me." I accepted this without changes.
 
 ## 2026-12-28: README
 
@@ -92,7 +92,7 @@ My background: good with Spring Boot, basic with React. I am using AI for the Re
 
 **AI output:** `README.md` with run and test steps, design decisions, known gaps and next steps.
 
-**My review:** pending.
+**My review (2026-12-28):** "Everything is looking good for me." I accepted this without changes.
 
 ## 2026-12-28: API documentation page
 
