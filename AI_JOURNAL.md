@@ -107,3 +107,9 @@ My background: good with Spring Boot, basic with React. I am using AI for the Re
 **Trade-off the AI raised:** the earlier `notification` package was a self-contained module that could be extracted for reuse. Its parts are now spread across layers, so extracting it would take more work. The sender still depends only on the `MessageVendor` interface.
 
 **AI additions:** an `exceptions` package.
+
+## 2026-12-28: Local PostgreSQL by default
+
+**I decided:** Run against the PostgreSQL installed on my machine instead of the Docker container.
+
+**AI output:** Configuration defaults to localhost:5432 with environment overrides, and the README has the setup steps. Docker stays as an option and is still required for the backend tests.

@@ -26,4 +26,4 @@
 - A customer view up to 60 seconds old is acceptable.
 
 ## Stack
-Java 21, Spring Boot, PostgreSQL in Docker with Flyway SQL scripts, React with TypeScript.
+Java 21, Spring Boot, PostgreSQL with Flyway SQL scripts, React with TypeScript.

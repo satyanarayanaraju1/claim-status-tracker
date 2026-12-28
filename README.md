@@ -5,10 +5,20 @@ can see where the claim stands.
 
 ## Run it
 
-You need Java 21, Node 22.12 or later, and Docker. Gradle is not needed (`./gradlew` is included).
+You need Java 21, Node 22.12 or later, and PostgreSQL 15 or later running on your machine.
+Gradle is not needed (`./gradlew` is included). Docker is needed only for the backend tests.
+
+Create the login and database once:
 
 ```bash
-docker compose up -d --wait                # PostgreSQL on localhost:5433
+sudo -u postgres psql -c "create role admin login password 'postgres';"
+sudo -u postgres createdb -O admin claims
+```
+
+To use an existing login instead, set `DB_USERNAME` and `DB_PASSWORD` (and `DB_URL` if the
+server or database differs). The tables and seed data are created at startup.
+
+```bash
 cd backend && ./gradlew bootRun            # API on http://localhost:8081
 ```
 
@@ -23,11 +33,22 @@ cd frontend && npm ci && npm run dev       # UI on http://localhost:5173
 | Adjuster screen | http://localhost:5173 |
 | API documentation | http://localhost:8081/swagger-ui.html |
 | Customer tracker | "Open customer view" on a claim |
-| Database | `localhost:5433`, database `claims`, user `admin`, password `postgres` |
+| Database | `localhost:5432`, database `claims`, user `admin`, password `postgres` |
 
-The password is for this local demo only. The database listens on localhost.
+The password is for this local demo only.
 
-To reset the demo data, stop the backend and run `docker compose down -v`, then start again.
+To reset the demo data, stop the backend, recreate the database and start again:
+
+```bash
+sudo -u postgres dropdb claims && sudo -u postgres createdb -O admin claims
+```
+
+### Without a local PostgreSQL
+
+```bash
+docker compose up -d --wait                # PostgreSQL on localhost:5433
+cd backend && DB_URL=jdbc:postgresql://localhost:5433/claims ./gradlew bootRun
+```
 
 ## Test it
 
