@@ -1,5 +1,6 @@
 import { useCallback, useState, type FormEvent } from 'react';
 import { ApiError, changeStatus, getClaim, label, when, type Adjuster, type Notification } from './api';
+import { StatusBadge } from './StatusBadge';
 import { usePolling, useResource } from './useResource';
 
 const DELIVERY: Record<string, string> = {
@@ -70,15 +71,16 @@ export function ClaimPanel({ claimId, adjusters, adjusterId, onChanged }: {
   }
 
   return (
-    <section aria-labelledby="claim-title">
+    <section className="card" aria-labelledby="claim-title">
       <h2 id="claim-title">{claim.id}, {claim.customerName}</h2>
-      <p>Status: <strong>{label(claim.status)}</strong></p>
-      <p><a href={`/track/${claim.trackingToken}`} target="_blank" rel="noreferrer">
-        Open customer view</a></p>
+      <p className="summary">
+        <StatusBadge status={claim.status} />
+        <a href={`/track/${claim.trackingToken}`} target="_blank" rel="noreferrer">Open customer view ↗</a>
+      </p>
       {error && <p role="alert" className="error">Could not refresh. This may be out of date.</p>}
 
       {claim.allowedTransitions.length === 0 ? <p>This claim is closed.</p> : (
-        <form onSubmit={submit} noValidate>
+        <form className="change" onSubmit={submit} noValidate>
           <label htmlFor="next">Move to</label>
           <select id="next" value={transition?.toStatus ?? ''} onChange={(e) => {
             setDraft(e.target.value ? { toStatus: e.target.value, version: claim.version } : undefined);
@@ -96,7 +98,7 @@ export function ClaimPanel({ claimId, adjusters, adjusterId, onChanged }: {
 
           {transition && <p>{transition.notifiesCustomer
             ? 'The customer will be notified.' : 'The customer will not be notified.'}</p>}
-          <button disabled={!transition || saving}>{saving ? 'Saving…' : 'Save status'}</button>
+          <button className="primary" disabled={!transition || saving}>{saving ? 'Saving…' : 'Save status'}</button>
         </form>
       )}
 
@@ -107,8 +109,8 @@ export function ClaimPanel({ claimId, adjusters, adjusterId, onChanged }: {
 
       <h3>Notifications</h3>
       {claim.notifications.length === 0 ? <p>None yet.</p> : (
-        <ul>{claim.notifications.map((n: Notification) => (
-          <li key={n.id} className={n.state === 'FAILED' || n.state === 'UNDELIVERABLE' ? 'error' : undefined}>
+        <ul className="notices">{claim.notifications.map((n: Notification) => (
+          <li key={n.id} className={n.state}>
             {label(n.status)}{n.channel && `, ${n.channel === 'SMS' ? 'SMS' : 'email'}`}:{' '}
             <strong>{DELIVERY[n.state] ?? n.state}</strong>
             {n.lastError && ` (${n.lastError}${n.attempts ? `, attempts: ${n.attempts}` : ''})`}
@@ -117,7 +119,7 @@ export function ClaimPanel({ claimId, adjusters, adjusterId, onChanged }: {
       )}
 
       <h3>History</h3>
-      <ol>{claim.history.map((h, i) => (
+      <ol className="timeline">{claim.history.map((h, i) => (
         <li key={i}>
           {h.fromStatus ? `${label(h.fromStatus)} → ` : ''}{label(h.toStatus)} by {nameOf(h.changedBy)},{' '}
           {when(h.changedAt)}{h.note && <><br />Note: {h.note}</>}

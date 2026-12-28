@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { getAdjusters, label, searchClaims } from './api';
 import { ClaimPanel } from './ClaimPanel';
+import { StatusBadge } from './StatusBadge';
 import { useResource } from './useResource';
 
 const STATUSES = ['LODGED', 'UNDER_ASSESSMENT', 'AWAITING_DOCUMENTS', 'APPROVED',
@@ -16,17 +17,22 @@ export function AdjusterScreen() {
   const adjusterId = chosenAdjuster || adjusters.data?.[0]?.id || '';
 
   return (
-    <main>
-      <h1>Claims</h1>
-      <label htmlFor="adjuster">Acting as</label>
-      <select id="adjuster" value={adjusterId} onChange={(e) => setChosenAdjuster(e.target.value)}>
-        {adjusters.data?.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
-      </select>
+    <>
+      <header className="topbar">
+        <h1>Claim Status Tracker</h1>
+        <div className="acting">
+          <label htmlFor="adjuster">Acting as</label>
+          <select id="adjuster" value={adjusterId} onChange={(e) => setChosenAdjuster(e.target.value)}>
+            {adjusters.data?.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
+          </select>
+        </div>
+      </header>
 
-      <div className="columns">
-        <nav aria-label="Claims">
+      <main className="workspace">
+        <nav className="card" aria-label="Claims">
           <label htmlFor="search">Claim ID or customer</label>
-          <input id="search" type="search" value={q} onChange={(e) => setQ(e.target.value)} />
+          <input id="search" type="search" placeholder="Search…" value={q}
+            onChange={(e) => setQ(e.target.value)} />
           <label htmlFor="filter">Status</label>
           <select id="filter" value={status} onChange={(e) => setStatus(e.target.value)}>
             <option value="">All</option>
@@ -41,7 +47,9 @@ export function AdjusterScreen() {
             {claims.data?.map((c) => (
               <li key={c.id}>
                 <button aria-current={c.id === selected} onClick={() => setSelected(c.id)}>
-                  {c.id}, {c.customerName}<br /><small>{label(c.status)}</small>
+                  <strong>{c.customerName}</strong>
+                  <small>{c.id}</small>
+                  <StatusBadge status={c.status} />
                 </button>
               </li>
             ))}
@@ -50,8 +58,8 @@ export function AdjusterScreen() {
         {selected && adjusters.data
           ? <ClaimPanel key={selected} claimId={selected} adjusters={adjusters.data}
               adjusterId={adjusterId} onChanged={claims.reload} />
-          : <p>Select a claim.</p>}
-      </div>
-    </main>
+          : <div className="card empty"><p>Select a claim to see its history and change its status.</p></div>}
+      </main>
+    </>
   );
 }

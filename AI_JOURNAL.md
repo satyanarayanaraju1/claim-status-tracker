@@ -113,3 +113,9 @@ My background: good with Spring Boot, basic with React. I am using AI for the Re
 **I decided:** Run against the PostgreSQL installed on my machine instead of the Docker container.
 
 **AI output:** Configuration defaults to localhost:5432 with environment overrides, and the README has the setup steps. Docker stays as an option and is still required for the backend tests.
+
+## 2026-12-28: UI styling
+
+**Asked:** Make the screens more colourful and cleaner, with a screenshot of the current one.
+
+**AI output:** Header bar, card layout, a colour per claim status (always with the text label), notification and history styling, on both screens. CSS only, no UI library.
