@@ -1,8 +1,5 @@
 # Claim Status Tracker
 
-> This repository also contains a second, separate solution for a different brief:
-> [Claims Workbench](claims-workbench/README.md).
-
 An adjuster moves a claim through its lifecycle, the customer is notified, and the customer
 can see where the claim stands.
 

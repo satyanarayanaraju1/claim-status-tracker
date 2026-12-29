@@ -1,8 +1,0 @@
-build/
-.gradle/
-node_modules/
-dist/
-uploads/
-*.log
-.env
-.idea/
